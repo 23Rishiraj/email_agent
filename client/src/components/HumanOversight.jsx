@@ -428,9 +428,9 @@ export default function HumanOversight() {
             </div>
           ) : (
             /* Detailed view of candidates in the selected campaign review workspace */
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem' }}>
+            <div className={`split-view-container ${selectedCandidate ? 'has-selection' : ''}`} style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem' }}>
               {/* Sidebar - Pending List */}
-              <div className="glass-panel" style={{ maxHeight: '600px', overflowY: 'auto' }}>
+              <div className="glass-panel split-view-sidebar" style={{ maxHeight: '600px', overflowY: 'auto' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1.2rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.6rem' }}>
                   <button 
                     onClick={() => { setSelectedCampaignReview(null); setSelectedCandidate(null); }}
@@ -464,7 +464,7 @@ export default function HumanOversight() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
                       {filteredReviewCandidates.map(candidate => (
                         <div 
-                          key={candidate._id}
+                           key={candidate._id}
                           onClick={() => handleSelect(candidate)}
                           style={{
                             padding: '0.8rem 1rem',
@@ -499,7 +499,7 @@ export default function HumanOversight() {
               </div>
 
               {/* Main Content - Editor */}
-              <div className="glass-panel">
+              <div className="glass-panel split-view-detail">
                 {selectedCandidate ? (
                   <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: '1.2rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.75rem' }}>
@@ -697,9 +697,9 @@ export default function HumanOversight() {
             </div>
           ) : (
             /* Detailed view of candidate replies in the selected campaign inbox workspace */
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem' }}>
+            <div className={`split-view-container ${selectedReplied ? 'has-selection' : ''}`} style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem' }}>
               {/* Sidebar - Replied Candidate List */}
-              <div className="glass-panel" style={{ maxHeight: '600px', overflowY: 'auto' }}>
+              <div className="glass-panel split-view-sidebar" style={{ maxHeight: '600px', overflowY: 'auto' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1.2rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.6rem' }}>
                   <button 
                     onClick={() => { setSelectedCampaignInbox(null); setSelectedReplied(null); }}
@@ -762,7 +762,7 @@ export default function HumanOversight() {
               </div>
 
               {/* Main Content - Timeline details */}
-              <div className="glass-panel">
+              <div className="glass-panel split-view-detail">
                 {selectedReplied ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
                     

@@ -1167,3 +1167,201 @@ body.light-theme .skill-badge {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ==========================================
+   CLASS-BASED LAYOUT SYSTEM
+   ========================================== */
+
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background: var(--bg-color);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.layout-sidebar {
+  width: 250px;
+  border-right: 1px solid var(--border-color);
+  background: rgba(10, 18, 30, 0.5);
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.layout-main {
+  flex: 1;
+  padding: 2rem 3rem;
+  overflow-y: auto;
+  background: var(--bg-color);
+  transition: background-color 0.3s ease;
+  min-width: 0; /* Prevents flex children from breaking layouts */
+}
+
+.layout-content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.layout-mobile-header {
+  display: none;
+}
+
+.layout-sidebar-backdrop {
+  display: none;
+}
+
+/* ==========================================
+   MOBILE & TABLET RESPONSIVE OVERRIDES
+   ========================================== */
+
+@media (max-width: 768px) {
+  .layout-container {
+    flex-direction: column;
+  }
+
+  /* Mobile Top Bar Navigation */
+  .layout-mobile-header {
+    display: flex;
+    height: 60px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  body.light-theme .layout-mobile-header {
+    background: #f3efe6;
+  }
+
+  .mobile-menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--accent-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s;
+  }
+
+  .mobile-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  body.light-theme .mobile-menu-btn:hover {
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  /* Sidebar transformed into slide-out drawer */
+  .layout-sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px; /* Start completely off-screen */
+    width: 250px;
+    height: 100vh;
+    z-index: 10000; /* Float above everything including mobile header */
+    background: var(--surface-color) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid var(--border-color);
+    box-shadow: 20px 0 50px rgba(0, 0, 0, 0.5);
+    padding: 1.5rem 1rem;
+  }
+
+  body.light-theme .layout-sidebar {
+    background: rgba(243, 239, 230, 0.95) !important;
+  }
+
+  .layout-sidebar.open {
+    left: 0;
+  }
+
+  /* Dimmed Blur Backdrop Overlay */
+  .layout-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 9999;
+    animation: fadeInBackdrop 0.3s ease;
+  }
+
+  @keyframes fadeInBackdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Cozy margins for mobile content */
+  .layout-main {
+    padding: 1.5rem 1rem !important;
+  }
+
+  /* Campaign History Mobile Enhancements */
+  .campaign-history-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+  }
+
+  .campaign-history-stats-wrapper {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.8rem !important;
+    width: 100% !important;
+  }
+
+  .campaign-history-mini-stats {
+    flex-wrap: wrap !important;
+    gap: 0.6rem !important;
+  }
+}
+
+/* ==========================================
+   SPLIT VIEW AUTO NAVIGATION (NATIVE FEEL)
+   ========================================== */
+
+@media (max-width: 900px) {
+  .split-view-container {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  /* When selection is active, hide the list and show details */
+  .split-view-container.has-selection .split-view-sidebar {
+    display: none !important;
+  }
+
+  /* When no selection is active, hide details and show list */
+  .split-view-container:not(.has-selection) .split-view-detail {
+    display: none !important;
+  }
+}
+
+/* ==========================================
+   FORM GRIDS STACKING FOR MOBILE
+   ========================================== */
+
+@media (max-width: 600px) {
+  .responsive-half-grid, 
+  .responsive-2-1-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+}

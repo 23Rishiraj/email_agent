@@ -841,7 +841,7 @@ export default function CampaignLaunch() {
                 <UserPlus size={14} /> ADD_SINGLE_CANDIDATE_TO_POOL()
               </div>
               
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
+              <div className="responsive-half-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
                 <div>
                   <label style={{ fontSize: '0.72rem', marginBottom: '0.2rem' }}>First Name</label>
                   <input 
@@ -866,7 +866,7 @@ export default function CampaignLaunch() {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '0.8rem' }}>
+              <div className="responsive-2-1-grid" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '0.8rem' }}>
                 <div>
                   <label style={{ fontSize: '0.72rem', marginBottom: '0.2rem' }}>Email Address *</label>
                   <input 
@@ -902,7 +902,7 @@ export default function CampaignLaunch() {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
+              <div className="responsive-half-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
                 <div>
                   <label style={{ fontSize: '0.72rem', marginBottom: '0.2rem' }}>Target Role Title</label>
                   <input 

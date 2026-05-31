@@ -952,7 +952,7 @@ export default function AdminPortal() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1 }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', fontSize: '0.78rem', background: 'rgba(0,0,0,0.15)', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.05)' }}>
+              <div className="responsive-half-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', fontSize: '0.78rem', background: 'rgba(0,0,0,0.15)', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.05)' }}>
                 <div>
                   <strong style={{ color: 'var(--text-secondary)' }}>Candidate:</strong> <span style={{ color: 'var(--text-primary)', fontWeight: 'bold' }}>{selectedCandidate.firstName} {selectedCandidate.lastName}</span>
                 </div>

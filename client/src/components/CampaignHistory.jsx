@@ -109,6 +109,7 @@ export default function CampaignHistory() {
             {/* Campaign Header */}
             <div
               onClick={() => toggleExpand(campaign._id)}
+              className="campaign-history-row"
               style={{
                 padding: '1.5rem',
                 cursor: 'pointer',
@@ -126,9 +127,9 @@ export default function CampaignHistory() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+              <div className="campaign-history-stats-wrapper" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
                 {/* Mini Stats */}
-                <div style={{ display: 'flex', gap: '1rem', fontSize: '0.8rem', fontFamily: 'var(--font-mono)' }}>
+                <div className="campaign-history-mini-stats" style={{ display: 'flex', gap: '1rem', fontSize: '0.8rem', fontFamily: 'var(--font-mono)' }}>
                   <span style={{ color: 'var(--text-secondary)' }}>{stats.total || 0} total</span>
                   <span style={{ color: '#10b981' }}>{stats.emailed || 0} sent</span>
                   <span style={{ color: '#06b6d4' }}>{stats.replied || 0} replied</span>
@@ -153,47 +154,49 @@ export default function CampaignHistory() {
                   {candidates[campaign._id] ? (
                     campaignCandidates.length > 0 ? (
                       <>
-                        <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
-                          <thead>
-                            <tr style={{ color: 'var(--text-secondary)', borderBottom: '1px solid var(--border-color)' }}>
-                              <th style={{ padding: '0.8rem 0' }}>Candidate</th>
-                              <th style={{ padding: '0.8rem 0' }}>Email</th>
-                              <th style={{ padding: '0.8rem 0' }}>Status</th>
-                              <th style={{ padding: '0.8rem 0' }}>Confidence</th>
-                              <th style={{ padding: '0.8rem 0' }}>Updated</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {paginatedHistory.map(c => (
-                              <tr key={c._id} style={{ borderBottom: '1px solid rgba(255,255,255,0.03)' }}>
-                                <td style={{ padding: '0.8rem 0', color: 'var(--text-primary)' }}>
-                                  {c.firstName} {c.lastName}
-                                </td>
-                                <td style={{ padding: '0.8rem 0', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>
-                                  {c.email}
-                                </td>
-                                <td style={{ padding: '0.8rem 0' }}>
-                                  <StatusBadge status={c.status} />
-                                </td>
-                                <td style={{ padding: '0.8rem 0' }}>
-                                  {c.confidenceScore != null ? (
-                                    <span style={{
-                                      color: c.confidenceScore > 0.8 ? '#10b981' : c.confidenceScore > 0.5 ? '#f59e0b' : '#ef4444',
-                                      fontWeight: 600
-                                    }}>
-                                      {Math.round(c.confidenceScore * 100)}%
-                                    </span>
-                                  ) : (
-                                    <span style={{ color: 'var(--text-secondary)' }}>—</span>
-                                  )}
-                                </td>
-                                <td style={{ padding: '0.8rem 0', color: 'var(--text-secondary)', fontSize: '0.75rem' }}>
-                                  {new Date(c.updatedAt).toLocaleTimeString()}
-                                </td>
+                        <div className="table-container-scroll">
+                          <table style={{ width: '100%', minWidth: '700px', textAlign: 'left', borderCollapse: 'collapse', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
+                            <thead>
+                              <tr style={{ color: 'var(--text-secondary)', borderBottom: '1px solid var(--border-color)' }}>
+                                <th style={{ padding: '0.8rem 0' }}>Candidate</th>
+                                <th style={{ padding: '0.8rem 0' }}>Email</th>
+                                <th style={{ padding: '0.8rem 0' }}>Status</th>
+                                <th style={{ padding: '0.8rem 0' }}>Confidence</th>
+                                <th style={{ padding: '0.8rem 0' }}>Updated</th>
                               </tr>
-                            ))}
-                          </tbody>
-                        </table>
+                            </thead>
+                            <tbody>
+                              {paginatedHistory.map(c => (
+                                <tr key={c._id} style={{ borderBottom: '1px solid rgba(255,255,255,0.03)' }}>
+                                  <td style={{ padding: '0.8rem 0', color: 'var(--text-primary)' }}>
+                                    {c.firstName} {c.lastName}
+                                  </td>
+                                  <td style={{ padding: '0.8rem 0', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>
+                                    {c.email}
+                                  </td>
+                                  <td style={{ padding: '0.8rem 0' }}>
+                                    <StatusBadge status={c.status} />
+                                  </td>
+                                  <td style={{ padding: '0.8rem 0' }}>
+                                    {c.confidenceScore != null ? (
+                                      <span style={{
+                                        color: c.confidenceScore > 0.8 ? '#10b981' : c.confidenceScore > 0.5 ? '#f59e0b' : '#ef4444',
+                                        fontWeight: 600
+                                      }}>
+                                        {Math.round(c.confidenceScore * 100)}%
+                                      </span>
+                                    ) : (
+                                      <span style={{ color: 'var(--text-secondary)' }}>—</span>
+                                    )}
+                                  </td>
+                                  <td style={{ padding: '0.8rem 0', color: 'var(--text-secondary)', fontSize: '0.75rem' }}>
+                                    {new Date(c.updatedAt).toLocaleTimeString()}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
 
                         {/* Pagination controls */}
                         {campaignCandidates.length > historyLimit && (
