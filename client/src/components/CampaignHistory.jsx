@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { Database, ChevronDown, ChevronUp, Mail, Clock, CheckCircle, XCircle, AlertTriangle, MessageSquare } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const STATUS_CONFIG = {
   PENDING:         { label: 'Queued',          color: '#64748b', icon: Clock },
@@ -39,7 +40,7 @@ export default function CampaignHistory() {
 
   useEffect(() => {
     if (!token) return;
-    fetch('http://localhost:3000/api/campaigns', {
+    fetch(`${API_BASE_URL}/api/campaigns`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -57,7 +58,7 @@ export default function CampaignHistory() {
 
     if (!candidates[id]) {
       try {
-        const res = await fetch(`http://localhost:3000/api/campaigns/${id}`, {
+        const res = await fetch(`${API_BASE_URL}/api/campaigns/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         const data = await res.json();

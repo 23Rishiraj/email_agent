@@ -3,6 +3,7 @@ import { AuthContext } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Rocket, UserPlus, Trash2, HelpCircle, Plus, Search, Filter, Sliders, ChevronLeft, ChevronRight, X, Sparkles, Database, CheckSquare, Square, Mail, Clock, CheckCircle, XCircle, AlertTriangle, MessageSquare, Minimize2, Maximize2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../config';
 
 const POPULAR_SKILLS = ["React", "Node.js", "Python", "AWS", "Docker", "Kubernetes", "TypeScript", "Next.js", "Swift", "PostgreSQL", "FastAPI"];
 
@@ -221,7 +222,7 @@ export default function CampaignLaunch() {
       if (searchRole) params.append('role', searchRole);
       if (searchText) params.append('search', searchText);
 
-      const res = await fetch(`http://localhost:3000/api/campaigns/candidates/pool?${params.toString()}`, {
+      const res = await fetch(`${API_BASE_URL}/api/campaigns/candidates/pool?${params.toString()}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
@@ -340,7 +341,7 @@ export default function CampaignLaunch() {
     setLoading(true);
     try {
       const demoList = generateDemoCandidates();
-      const res = await fetch('http://localhost:3000/api/campaigns/candidates/import', {
+      const res = await fetch(`${API_BASE_URL}/api/campaigns/candidates/import`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -391,7 +392,7 @@ export default function CampaignLaunch() {
         source: 'Manual'
       };
       
-      const res = await fetch('http://localhost:3000/api/campaigns/candidates/import', {
+      const res = await fetch(`${API_BASE_URL}/api/campaigns/candidates/import`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -430,7 +431,7 @@ export default function CampaignLaunch() {
     setShowResetModal(false);
     setIsWipingDatabase(true);
     try {
-      const res = await fetch('http://localhost:3000/api/campaigns/candidates/purge-pool', {
+      const res = await fetch(`${API_BASE_URL}/api/campaigns/candidates/purge-pool`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -524,7 +525,7 @@ export default function CampaignLaunch() {
       let res;
       if (selectAllMatching) {
         // Launch filtered campaign (all matching current queries)
-        res = await fetch('http://localhost:3000/api/campaigns/bulk-launch-filtered', {
+        res = await fetch(`${API_BASE_URL}/api/campaigns/bulk-launch-filtered`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -548,7 +549,7 @@ export default function CampaignLaunch() {
         });
       } else {
         // Launch campaign targeting only selected candidate IDs
-        res = await fetch('http://localhost:3000/api/campaigns/bulk-launch', {
+        res = await fetch(`${API_BASE_URL}/api/campaigns/bulk-launch`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

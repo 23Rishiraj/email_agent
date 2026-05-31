@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ShieldAlert, Users, Database, Activity, Trash2, X, UserPlus, Key, Mail, Sliders } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const STATUS_CONFIG = {
   PENDING:         { label: 'Queued',          color: '#64748b' },
@@ -64,7 +65,7 @@ export default function AdminPortal() {
   const [monitorInboxPage, setMonitorInboxPage] = useState(1);
 
   const fetchStats = () => {
-    fetch('http://localhost:3000/api/admin/stats', {
+    fetch(`${API_BASE_URL}/api/admin/stats`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -73,7 +74,7 @@ export default function AdminPortal() {
   };
 
   const fetchUsers = () => {
-    fetch('http://localhost:3000/api/admin/users', {
+    fetch(`${API_BASE_URL}/api/admin/users`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -82,7 +83,7 @@ export default function AdminPortal() {
   };
 
   const fetchCampaigns = () => {
-    fetch('http://localhost:3000/api/admin/campaigns', {
+    fetch(`${API_BASE_URL}/api/admin/campaigns`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -92,7 +93,7 @@ export default function AdminPortal() {
 
   const fetchRecruiterQueues = () => {
     // Fetch pending reviews
-    fetch('http://localhost:3000/api/campaigns/pending-review', {
+    fetch(`${API_BASE_URL}/api/campaigns/pending-review`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -100,7 +101,7 @@ export default function AdminPortal() {
       .catch(console.error);
 
     // Fetch replied inbox
-    fetch('http://localhost:3000/api/campaigns/replied-inbox', {
+    fetch(`${API_BASE_URL}/api/campaigns/replied-inbox`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -121,8 +122,8 @@ export default function AdminPortal() {
     try {
       const isBodyEdited = editedBody !== selectedCandidate?.draftEmail;
       const url = isBodyEdited 
-        ? `http://localhost:3000/api/human-override/${candidateId}/edit`
-        : `http://localhost:3000/api/human-override/${candidateId}/approve`;
+        ? `${API_BASE_URL}/api/human-override/${candidateId}/edit`
+        : `${API_BASE_URL}/api/human-override/${candidateId}/approve`;
       
       const bodyPayload = isBodyEdited
         ? { newBody: editedBody, newSubject: editedSubject }
@@ -157,7 +158,7 @@ export default function AdminPortal() {
   const handleAdminReject = async (candidateId) => {
     setIsProcessingAction(true);
     try {
-      const res = await fetch(`http://localhost:3000/api/human-override/${candidateId}/reject`, {
+      const res = await fetch(`${API_BASE_URL}/api/human-override/${candidateId}/reject`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -195,7 +196,7 @@ export default function AdminPortal() {
 
     setProvisioning(true);
     try {
-      const res = await fetch('http://localhost:3000/api/auth/register', {
+      const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -245,9 +246,9 @@ export default function AdminPortal() {
     try {
       let url = '';
       if (deleteTarget.type === 'campaign') {
-        url = `http://localhost:3000/api/admin/campaigns/${deleteTarget.id}`;
+        url = `${API_BASE_URL}/api/admin/campaigns/${deleteTarget.id}`;
       } else {
-        url = `http://localhost:3000/api/admin/users/${deleteTarget.id}`;
+        url = `${API_BASE_URL}/api/admin/users/${deleteTarget.id}`;
       }
 
       const res = await fetch(url, {

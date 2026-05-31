@@ -3,6 +3,7 @@ import { AuthContext } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { useNavigate } from 'react-router-dom';
 import { Sliders, Mail, MessageSquare, AlertTriangle, ArrowRight, User, Database, CheckCircle, RefreshCw, X, Search } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 const generateDraftSuggestions = (candidate) => {
   const name = candidate.firstName || 'Candidate';
@@ -92,7 +93,7 @@ export default function HumanOversight() {
 
   // Fetch pending review drafts
   const fetchReviews = () => {
-    fetch('http://localhost:3000/api/campaigns/pending-review', {
+    fetch(`${API_BASE_URL}/api/campaigns/pending-review`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => {
@@ -108,7 +109,7 @@ export default function HumanOversight() {
 
   // Fetch candidate replies
   const fetchReplied = () => {
-    fetch('http://localhost:3000/api/campaigns/replied-inbox', {
+    fetch(`${API_BASE_URL}/api/campaigns/replied-inbox`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => {
@@ -134,7 +135,7 @@ export default function HumanOversight() {
     if (!token) return;
     const interval = setInterval(() => {
       // Quiet check
-      fetch('http://localhost:3000/api/campaigns/replied-inbox', {
+      fetch(`${API_BASE_URL}/api/campaigns/replied-inbox`, {
         headers: { Authorization: `Bearer ${token}` }
       })
         .then(res => res.json())
@@ -161,7 +162,7 @@ export default function HumanOversight() {
   // Handle replied selection & conversation history timeline
   const handleSelectReplied = (candidate) => {
     setSelectedReplied(candidate);
-    fetch(`http://localhost:3000/api/campaigns/candidate/${candidate._id}/interactions`, {
+    fetch(`${API_BASE_URL}/api/campaigns/candidate/${candidate._id}/interactions`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => {
@@ -180,7 +181,7 @@ export default function HumanOversight() {
     if (!selectedCandidate) return;
 
     try {
-      const url = `http://localhost:3000/api/human-override/${selectedCandidate._id}/${action}`;
+      const url = `${API_BASE_URL}/api/human-override/${selectedCandidate._id}/${action}`;
       
       let bodyData = {};
       if (action === 'edit') {
@@ -208,7 +209,7 @@ export default function HumanOversight() {
       if (action === 'regenerate') {
         addToast('AI Draft regeneration queued. Rewriting email...', 'info');
         setTimeout(() => {
-          fetch('http://localhost:3000/api/campaigns/pending-review', {
+          fetch(`${API_BASE_URL}/api/campaigns/pending-review`, {
             headers: { Authorization: `Bearer ${token}` }
           })
             .then(res => res.json())
@@ -263,7 +264,7 @@ export default function HumanOversight() {
     }
     setIsSearchingGlobal(true);
     try {
-      const res = await fetch(`http://localhost:3000/api/campaigns/candidates/search-global?q=${encodeURIComponent(val)}`, {
+      const res = await fetch(`${API_BASE_URL}/api/campaigns/candidates/search-global?q=${encodeURIComponent(val)}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();

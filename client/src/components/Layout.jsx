@@ -3,6 +3,7 @@ import { Outlet, Navigate, NavLink } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Terminal, Users, Shield, LogOut, Database, Rocket, Sun, Moon, Settings, X, Key, User } from 'lucide-react';
+import { API_BASE_URL } from '../config';
 
 export default function Layout() {
   const { user, token, logout } = useContext(AuthContext);
@@ -52,7 +53,7 @@ export default function Layout() {
     
     setUpdating(true);
     try {
-      const res = await fetch('http://localhost:3000/api/auth/update-credentials', {
+      const res = await fetch(`${API_BASE_URL}/api/auth/update-credentials`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
