@@ -1,0 +1,1169 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@400;500;700;800&display=swap');
+
+:root {
+  --bg-color: #0b0b0d;
+  /* Warm velvet obsidian */
+  --surface-color: rgba(20, 20, 25, 0.85);
+  /* Rich matte obsidian surface */
+  --border-color: rgba(229, 199, 163, 0.08);
+  /* Minimalist gold outline */
+  --text-primary: #f5efe6;
+  /* Creamy white */
+  --text-secondary: #a3a3a3;
+  /* Calm silver grey */
+  --accent-primary: #e5c7a3;
+  /* Luxury champagne gold */
+  --accent-green: #a7f3d0;
+  /* Soft jade mint */
+  --accent-glow-primary: 0 4px 20px rgba(229, 199, 163, 0.08);
+  --accent-glow-green: 0 4px 20px rgba(167, 243, 208, 0.06);
+  --danger-color: #fda4af;
+  /* Soft rose gold red */
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  background-image: radial-gradient(circle at 50% -20%, rgba(229, 199, 163, 0.04) 0%, transparent 60%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 199, 163, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+.glass-panel {
+  background: var(--surface-color);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(229, 199, 163, 0.22);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Spotlight background hover glow & glowing grid */
+.spotlight-bg {
+  position: relative;
+  background-image:
+    linear-gradient(rgba(229, 199, 163, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(229, 199, 163, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.spotlight-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(229, 199, 163, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(229, 199, 163, 0.09) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(350px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+      black 20%,
+      transparent 100%);
+  -webkit-mask-image: radial-gradient(350px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+      black 20%,
+      transparent 100%);
+  z-index: 0;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+/* Disabled scanline for luxury mode */
+.glass-panel::before {
+  content: none;
+}
+
+.mono-text {
+  font-family: var(--font-mono);
+}
+
+.neon-text {
+  color: var(--text-primary);
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: rgba(168, 85, 247, 0.1);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  box-shadow: var(--accent-glow-primary);
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary);
+  color: #000;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+}
+
+.btn-green {
+  background: rgba(0, 255, 102, 0.1);
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+  box-shadow: var(--accent-glow-green);
+}
+
+.btn-green:hover {
+  background: var(--accent-green);
+  color: #000;
+  box-shadow: 0 0 25px rgba(0, 255, 102, 0.6);
+}
+
+.btn-danger {
+  background: rgba(255, 0, 85, 0.1);
+  color: var(--danger-color);
+  border-color: var(--danger-color);
+}
+
+.btn-danger:hover {
+  background: var(--danger-color);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.btn-success {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+  box-shadow: var(--accent-glow-green);
+}
+
+.btn-success:hover {
+  background: var(--accent-green);
+  color: #000;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn:disabled:hover {
+  background: inherit;
+  color: inherit;
+  box-shadow: none;
+}
+
+/* Inputs */
+input,
+textarea {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-primary);
+  padding: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 0 10px rgba(168, 85, 247, 0.2);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Candidate Filter & Table Custom Classes */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid var(--accent-primary);
+  color: var(--text-primary);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.filter-chip button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.filter-chip button:hover {
+  color: var(--danger-color);
+}
+
+.skill-badge {
+  display: inline-block;
+  background: rgba(168, 85, 247, 0.1);
+  color: var(--text-primary);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  margin-right: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.skill-badge:nth-child(2n) {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.skill-badge:nth-child(3n) {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.candidate-table {
+  width: 100%;
+  min-width: 700px; /* Guarantee ample columns spacing and readable candidate cards */
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.candidate-table th {
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.candidate-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+}
+
+.candidate-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.candidate-table tbody tr:hover {
+  background-color: rgba(168, 85, 247, 0.04);
+}
+
+.score-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.score-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  cursor: pointer;
+  box-shadow: var(--accent-glow-primary);
+  transition: transform 0.1s ease;
+}
+
+.score-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.pagination-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bulk-select-bar {
+  background: rgba(15, 10, 30, 0.95);
+  border: 1px solid var(--accent-primary);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.checkbox-custom {
+  position: relative;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.checkbox-custom:after {
+  content: '';
+  position: absolute;
+  display: none;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--text-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+input[type="checkbox"]:checked~.checkbox-custom:after {
+  display: block;
+}
+
+/* Animated pulsing glow effect for buttons */
+.btn-primary-pulse {
+  animation: pulse-glow 2s infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+    transform: scale(1);
+  }
+
+  100% {
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.75), 0 0 10px rgba(168, 85, 247, 0.3);
+    transform: scale(1.01);
+  }
+}
+
+/* Custom checkable tiles for the sidebar */
+.custom-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.custom-checkbox-wrapper:hover {
+  background: rgba(168, 85, 247, 0.06);
+  border-color: rgba(168, 85, 247, 0.2);
+}
+
+.custom-checkbox-wrapper.active {
+  background: rgba(168, 85, 247, 0.12);
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+/* Neon glow indicators */
+.glow-indicator-green {
+  box-shadow: 0 0 8px #10b981;
+}
+
+.glow-indicator-orange {
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.glow-indicator-red {
+  box-shadow: 0 0 8px #ef4444;
+}
+
+/* Subtle glassmorphic enhancements */
+.panel-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0) 0%, rgba(168, 85, 247, 0.15) 50%, rgba(168, 85, 247, 0) 100%);
+  margin: 1.5rem 0;
+  width: 100%;
+}
+
+/* Luxury Folding / Collapsible Panel Styles */
+
+/* Normal side-by-side flex layout which wraps responsively when panels are folded */
+.launch-flex-layout {
+  display: flex;
+  flex-wrap: wrap;
+  /* enables horizontal row breaks and multi-row alignments! */
+  gap: 1.5rem;
+  align-items: stretch;
+  width: 100%;
+  min-height: 670px;
+  position: relative;
+}
+
+.launch-pane {
+  display: flex;
+  flex-direction: column;
+  height: 670px;
+  /* default height when expanded */
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+  /* Container query setup */
+  container-type: inline-size;
+  container-name: pane;
+  transition:
+    flex 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    min-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    min-height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Default expanded widths and flex attributes for elite responsive layout */
+.filters-pane:not(.minimized) {
+  width: 280px;
+  min-width: 280px;
+  flex: 0 0 280px;
+}
+
+.pool-pane:not(.minimized) {
+  flex: 2.2 !important; /* Grant more space to the pool panel */
+  min-width: 650px !important; /* Ensure table remains wide and readable */
+}
+
+.setup-pane:not(.minimized) {
+  flex: 1;
+  min-width: 280px;
+}
+
+/* Single expanded pane stretches to take 100% of workspace row */
+.launch-flex-layout > .launch-pane:only-child {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* Minimized horizontal overrides (Row 1) */
+.launch-pane.minimized {
+  flex: 1 1 200px !important;
+  /* Let minimized panels share the top row equally and responsively! */
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 60px !important;
+  min-height: 60px !important;
+  max-height: 60px !important;
+  cursor: pointer;
+  padding: 0.5rem 1.5rem !important;
+  border-color: rgba(229, 199, 163, 0.05) !important;
+}
+
+.launch-pane.minimized:hover {
+  border-color: rgba(229, 199, 163, 0.25) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+/* Inner contents fade & slide transitions */
+.pane-content-expanded {
+  opacity: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(0);
+}
+
+/* Prevent text squishing/stretching using adaptive constraints */
+.filters-pane .pane-content-expanded {
+  width: 100%;
+  min-width: 232px;
+}
+
+.setup-pane .pane-content-expanded {
+  width: 100%;
+  min-width: 232px;
+}
+
+.pool-pane .pane-content-expanded {
+  width: 100%;
+  min-width: 580px;
+}
+
+.launch-pane.minimized .pane-content-expanded {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-20px);
+  /* Elegant slide-up fade-out */
+}
+
+/* Horizontal collapsed content overlay styling */
+.pane-content-collapsed {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(10px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+.launch-pane.minimized .pane-content-collapsed {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   MINIMIZED PANEL ADAPTIVE STYLES
+   ========================================== */
+
+.minimized-label-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.minimized-icon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.minimized-title {
+  color: var(--accent-primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.minimized-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.minimized-status {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.minimized-expand-btn {
+  padding: 0.2rem 0.45rem !important;
+  font-size: 0.68rem !important;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid var(--border-color) !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  color: var(--text-secondary) !important;
+  height: 28px;
+  border-radius: 4px;
+}
+
+.minimized-expand-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Container Queries for Minimized Adaptive sizing */
+@container pane (max-width: 320px) {
+  .minimized-label-group {
+    gap: 0.35rem;
+  }
+  .minimized-title {
+    font-size: 0.72rem;
+    letter-spacing: 0px;
+  }
+  .minimized-status {
+    display: none !important; /* Hide [MINIMIZED] to save space */
+  }
+  .minimized-expand-btn {
+    padding: 0.15rem 0.35rem !important;
+    font-size: 0.62rem !important;
+    height: 24px;
+  }
+}
+
+@container pane (max-width: 200px) {
+  .minimized-title {
+    font-size: 0.65rem;
+  }
+  .minimized-expand-btn {
+    width: 26px;
+    height: 24px;
+    padding: 0 !important;
+    justify-content: center;
+  }
+  /* Hide the text "EXPAND()" inside the button, keep only the icon */
+  .minimized-expand-btn span,
+  .minimized-expand-btn-text {
+    display: none !important;
+  }
+}
+
+/* ==========================================
+   EXPANDED PANEL CONTAINER QUERIES (Multi-Column Layouts)
+   ========================================== */
+
+/* 1. Filters Pane Multi-Column layout */
+@container pane (min-width: 550px) {
+  .filters-pane .pane-content-expanded {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.5rem;
+    align-content: start;
+  }
+
+  .filters-pane .pane-content-expanded .panel-header {
+    grid-column: span 2;
+    margin-bottom: 0.5rem;
+  }
+
+  .filters-pane .pane-content-expanded form {
+    grid-column: 1;
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 0.8rem !important;
+  }
+
+  /* Skills Filter spans the right column, matching form height */
+  .filters-pane .pane-content-expanded > div:nth-of-type(1) {
+    grid-column: 2;
+    grid-row: span 3;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Confidence match slider goes left */
+  .filters-pane .pane-content-expanded > div:nth-of-type(2) {
+    grid-column: 1;
+  }
+
+  /* Experience slider goes left */
+  .filters-pane .pane-content-expanded > div:nth-of-type(3) {
+    grid-column: 1;
+  }
+
+  /* Status checklist goes column 2 below chips */
+  .filters-pane .pane-content-expanded > div:nth-of-type(4) {
+    grid-column: 2;
+  }
+
+  /* Reset button spans full width at the very bottom */
+  .filters-pane .pane-content-expanded button.btn-secondary {
+    grid-column: span 2;
+    margin-top: 0.5rem;
+  }
+}
+
+/* 2. Setup Pane Multi-Column layout */
+@container pane (min-width: 550px) {
+  .setup-pane .pane-content-expanded {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 1rem 1.5rem;
+    align-content: start;
+  }
+
+  .setup-pane .pane-content-expanded .panel-header {
+    grid-column: span 2;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Campaign Name and Target Role inputs in column 1 */
+  .setup-pane .pane-content-expanded > div:nth-of-type(1),
+  .setup-pane .pane-content-expanded > div:nth-of-type(2) {
+    grid-column: 1;
+  }
+
+  /* AI outreach instructions occupies right column completely */
+  .setup-pane .pane-content-expanded > div:nth-of-type(3) {
+    grid-column: 2;
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .setup-pane .pane-content-expanded > div:nth-of-type(3) textarea {
+    flex: 1;
+    min-height: 140px;
+    height: 100%;
+  }
+
+  /* Targeting summary panel goes to bottom left */
+  .setup-pane .pane-content-expanded > div:nth-of-type(4) {
+    grid-column: 1;
+  }
+
+  /* Pulsing campaign launch button spans full width */
+  .setup-pane .pane-content-expanded button.btn-primary {
+    grid-column: span 2;
+    margin-top: 0.5rem;
+  }
+}
+
+/* 3. Pool Pane Container Query checks for narrow screens */
+@container pane (max-width: 700px) {
+  .pool-pane .pool-header {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+  .pool-pane .bulk-select-bar {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+  .pool-pane .bulk-select-bar > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Table Container Scrolling */
+.table-container-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+
+
+
+
+/* ==========================
+   Campaign Launch Enhancements
+   ========================== */
+
+.launch-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.launch-title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.launch-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: .75rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+}
+
+.alert-box {
+  padding: .85rem 1.2rem;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: .85rem;
+}
+
+.alert-success {
+  background: rgba(16, 185, 129, .12);
+  border: 1px solid rgba(16, 185, 129, .25);
+  color: #34d399;
+}
+
+.alert-error {
+  background: rgba(239, 68, 68, .12);
+  border: 1px solid rgba(239, 68, 68, .25);
+  color: #fca5a5;
+}
+
+.candidate-selected {
+  background: rgba(229, 199, 163, .08);
+}
+
+.candidate-table tbody tr {
+  transition: all .2s ease;
+}
+
+.candidate-table tbody tr:hover {
+  background: rgba(229, 199, 163, .04);
+  transform: translateY(-1px);
+}
+
+.skill-badge {
+  transition: all .2s ease;
+}
+
+.skill-badge:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+}
+
+.bulk-select-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+}
+
+.add-candidate-form {
+  background: rgba(255, 255, 255, .02);
+  border: 1px dashed rgba(167, 243, 208, .35);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.panel-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.launch-pane {
+  transition:
+    all .35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.launch-pane:hover {
+  transform: translateY(-2px);
+}
+
+.candidate-email {
+  font-size: .75rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.candidate-name {
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.candidate-role {
+  color: var(--text-primary);
+}
+
+.candidate-exp {
+  font-size: .75rem;
+  color: var(--text-secondary);
+}
+
+.pool-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.selection-count {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+@media (max-width: 1400px) {
+  .launch-flex-layout {
+    flex-direction: column;
+  }
+
+  .filters-pane,
+  .setup-pane,
+  .pool-pane {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .launch-pane:not(.minimized) {
+    height: auto;
+    min-height: 500px;
+  }
+
+  .candidate-table {
+    min-width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .launch-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pool-header {
+    flex-direction: column;
+    gap: .75rem;
+    align-items: stretch;
+  }
+
+  .bulk-select-bar {
+    flex-direction: column;
+    gap: .75rem;
+  }
+}
+
+/* ==========================================
+   LUXURIOUS CHAMPAGNE LIGHT THEME
+   ========================================== */
+
+body.light-theme {
+  --bg-color: #f7f4eb; /* Soft champagne warm light background */
+  --surface-color: rgba(255, 255, 255, 0.82); /* Pure white glass card */
+  --border-color: rgba(184, 150, 110, 0.18); /* Warm gold champagne outlines */
+  --text-primary: #2d2a26; /* Deep rich dark cocoa bronze */
+  --text-secondary: #706a61; /* Warm gold slate grey text */
+  --accent-primary: #b8966e; /* Deep rich champagne gold */
+  --accent-green: #065f46; /* Deep emerald jade green */
+  --accent-glow-primary: 0 4px 20px rgba(184, 150, 110, 0.08);
+  --accent-glow-green: 0 4px 20px rgba(6, 95, 70, 0.05);
+  --danger-color: #be123c; /* Crimson rose gold red */
+}
+
+/* Light Theme Spotlight Grids override */
+body.light-theme .spotlight-bg {
+  background-image:
+    linear-gradient(rgba(184, 150, 110, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 150, 110, 0.03) 1px, transparent 1px);
+}
+
+body.light-theme .spotlight-bg::before {
+  background-image:
+    linear-gradient(rgba(184, 150, 110, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 150, 110, 0.1) 1px, transparent 1px);
+}
+
+/* Inputs and Forms override */
+body.light-theme input,
+body.light-theme textarea {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+body.light-theme input:focus,
+body.light-theme textarea:focus {
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 0 10px rgba(184, 150, 110, 0.15);
+}
+
+/* Sidebar and Headers override */
+body.light-theme aside {
+  background: rgba(243, 239, 230, 0.6) !important;
+  border-right: 1px solid var(--border-color) !important;
+}
+
+body.light-theme .candidate-table th {
+  background: rgba(243, 239, 230, 0.5);
+}
+
+body.light-theme .bulk-select-bar {
+  background: rgba(245, 241, 233, 0.95);
+  box-shadow: 0 0 20px rgba(184, 150, 110, 0.08);
+}
+
+body.light-theme .add-candidate-form {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+body.light-theme .custom-checkbox-wrapper {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(184, 150, 110, 0.12);
+}
+
+body.light-theme .custom-checkbox-wrapper.active {
+  background: rgba(184, 150, 110, 0.08);
+  border-color: rgba(184, 150, 110, 0.35);
+}
+
+body.light-theme .custom-checkbox-wrapper:hover {
+  background: rgba(184, 150, 110, 0.05);
+  border-color: rgba(184, 150, 110, 0.25);
+}
+
+/* Button overrides for pristine Light Theme contrast */
+body.light-theme .btn-secondary {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-secondary);
+}
+
+body.light-theme .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text-primary);
+}
+
+body.light-theme .btn-primary {
+  background: rgba(184, 150, 110, 0.1);
+  color: #8c6a42;
+  border-color: var(--accent-primary);
+}
+
+body.light-theme .btn-primary:hover {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+body.light-theme .btn-danger {
+  background: rgba(190, 18, 60, 0.08);
+  color: var(--danger-color);
+}
+
+body.light-theme .btn-danger:hover {
+  background: var(--danger-color);
+  color: #fff;
+}
+
+body.light-theme .candidate-selected {
+  background: rgba(184, 150, 110, 0.06);
+}
+
+body.light-theme .candidate-table tbody tr:hover {
+  background: rgba(184, 150, 110, 0.03);
+}
+
+body.light-theme .filter-chip {
+  background: rgba(184, 150, 110, 0.1);
+}
+
+body.light-theme .skill-badge {
+  background: rgba(184, 150, 110, 0.06);
+}
+
+/* Responsive adjustments for Admin Portal Grid */
+@media (max-width: 900px) {
+  .admin-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
